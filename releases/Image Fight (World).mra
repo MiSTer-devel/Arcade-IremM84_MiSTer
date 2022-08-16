@@ -28,52 +28,52 @@
     <!-- maincpu -->
     <part>00 08 00 00</part>
     <interleave output="16">
-        <part name="if-c-h0-a.ic40" crc="if-c-h0-a.ic40" map="10" />
-        <part name="if-c-l0-a.ic37" crc="if-c-l0-a.ic37" map="01" />
+        <part name="if-c-h0-a.ic40" crc="f5c94464" map="10" />
+        <part name="if-c-l0-a.ic37" crc="87c534fe" map="01" />
     </interleave>
     <interleave output="16">
-        <part name="if-c-h0-a.ic40" crc="if-c-h0-a.ic40" map="10" />
-        <part name="if-c-l0-a.ic37" crc="if-c-l0-a.ic37" map="01" />
+        <part name="if-c-h0-a.ic40" crc="f5c94464" map="10" />
+        <part name="if-c-l0-a.ic37" crc="87c534fe" map="01" />
     </interleave>
     <interleave output="16">
-        <part name="if-c-h3.ic43" crc="if-c-h3.ic43" map="10" />
-        <part name="if-c-l3.ic34" crc="if-c-l3.ic34" map="01" />
+        <part name="if-c-h3.ic43" crc="ea030541" map="10" />
+        <part name="if-c-l3.ic34" crc="c66ae348" map="01" />
     </interleave>
     
     <!-- sprites -->
     <part>00 08 00 00</part>
     <interleave output="32">
-        <part name="if-c-00.ic53" crc="if-c-00.ic53" map="0001" />
-        <part name="if-c-10.ic51" crc="if-c-10.ic51" map="0010" />
-        <part name="if-c-20.ic49" crc="if-c-20.ic49" map="0100" />
-        <part name="if-c-30.ic47" crc="if-c-30.ic47" map="1000" />
+        <part name="if-c-00.ic53" crc="745e6638" map="0001" />
+        <part name="if-c-10.ic51" crc="b7108449" map="0010" />
+        <part name="if-c-20.ic49" crc="aef33cba" map="0100" />
+        <part name="if-c-30.ic47" crc="1f98e695" map="1000" />
     </interleave>
 
     <!-- gfx2 -->
     <part>00 04 00 00</part>
     <interleave output="32">
-        <part name="if-a-a0.ic21" crc="if-a-a0.ic21" map="0001" />
-        <part name="if-a-a1.ic22" crc="if-a-a1.ic22" map="0010" />
-        <part name="if-a-a2.ic20" crc="if-a-a2.ic20" map="0100" />
-        <part name="if-a-a3.ic23" crc="if-a-a3.ic23" map="1000" />
+        <part name="if-a-a0.ic21" crc="34ee2d77" map="0001" />
+        <part name="if-a-a1.ic22" crc="6bd2845b" map="0010" />
+        <part name="if-a-a2.ic20" crc="090d50e5" map="0100" />
+        <part name="if-a-a3.ic23" crc="3a8e3083" map="1000" />
     </interleave>
 
     <!-- gfx3 -->
     <part>00 04 00 00</part>
     <interleave output="32">
-        <part name="if-a-b0.ic26" crc="if-a-b0.ic26" map="0001" />
-        <part name="if-a-b1.ic27" crc="if-a-b1.ic27" map="0010" />
-        <part name="if-a-b2.ic25" crc="if-a-b2.ic25" map="0100" />
-        <part name="if-a-b3.ic24" crc="if-a-b3.ic24" map="1000" />
+        <part name="if-a-b0.ic26" crc="b425c829" map="0001" />
+        <part name="if-a-b1.ic27" crc="e9bfe23e" map="0010" />
+        <part name="if-a-b2.ic25" crc="256e50f2" map="0100" />
+        <part name="if-a-b3.ic24" crc="4c682785" map="1000" />
     </interleave>
 
     <!-- mcu -->
     <part>00 00 10 00</part>
-	<part name="if_c-pr-a.ic1" crc="if_c-pr-a.ic1" />
+	<part name="if_c-pr-a.ic1" crc="55f10458" />
 
     <!-- samples -->
     <part>00 02 00 00</part>
-	<part name="if-c-v0.ic44" crc="if-c-v0.ic44" />
-    <part name="if-c-v1.ic45" crc="if-c-v1.ic45" />
+	<part name="if-c-v0.ic44" crc="cb64a194" />
+    <part name="if-c-v1.ic45" crc="45b68bf5" />
   </rom>
 </misterromdescription>
