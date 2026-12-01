@@ -53,8 +53,6 @@ module sound (
 
     input pause,
 
-    input m84,
-
     input video_timing_t video_timing,
 
     output [15:0] ym_audio_l,
@@ -97,7 +95,7 @@ wire [7:0] ram_dout_hi;
 assign DOUT = { ram_dout_hi, ram_dout };
 assign DOUT_VALID = MRD & SDBEN;
 
-wire ram_region = m84 ? &ram_addr[15:12] : 1'b1;
+wire ram_region = &ram_addr[15:12];
 wire ram_write = (MWR & SDBEN & BE[0]) | (ram_region & ~z80_MREQ_n & ~z80_WR_n);
 
 wire [15:0] ram_addr_hi = {A[15:1], 1'b1};
@@ -166,19 +164,11 @@ always_comb begin
         if (SCS) begin
             z80_din = SD_OUT;
         end else if (~z80_IORQ_n) begin
-            if (m84) begin
-                casex (z80_addr[7:0])
-                8'h80: z80_din = snd_latch1;
-                8'h84: z80_din = sample_in;
-                default: z80_din = 8'hff;
-                endcase
-            end else begin
-                casex (z80_addr[7:0])
-                8'bxxxx_x01x: z80_din = snd_latch1;
-                8'bxxxx_x10x: z80_din = snd_latch2;
-                default: z80_din = 8'hff;
-                endcase
-            end
+            casex (z80_addr[7:0])
+            8'h80: z80_din = snd_latch1;
+            8'h84: z80_din = sample_in;
+            default: z80_din = 8'hff;
+            endcase
         end else begin
             z80_din = ram_dout;
         end
@@ -239,7 +229,7 @@ tv80s z80(
     .A(z80_addr),
     .di(z80_din),
     .dout(z80_dout),
-    .nmi_n(m84 ? ~m84_nmi : ~snd_latch2_ready)
+    .nmi_n(~m84_nmi)
 );
 
 `ifdef USE_AUTO_SS
@@ -331,27 +321,22 @@ always @(posedge CLK_32M) begin
         z80_IORQ_n_old <= z80_IORQ_n;
         if (z80_IORQ_n_old & ~z80_IORQ_n) begin
 
-            if (m84) begin
-                if (~z80_WR_n & z80_addr[7:0] == 8'h80) begin
-                    sample_addr <= { 8'h00, z80_dout };
-                    sample_addr_wr <= 2'b01;
-                end
-
-                if (~z80_WR_n & z80_addr[7:0] == 8'h81) begin
-                    sample_addr <= { z80_dout, 8'h00 };
-                    sample_addr_wr <= 2'b10;
-                end
-
-                if (~z80_WR_n & z80_addr[7:0] == 8'h82) begin
-                    sample_out <= z80_dout;
-                    sample_inc <= 1;
-                end
-
-                if (~z80_WR_n & z80_addr[7:0] == 8'h83) snd_latch1_ready <= 0;
-            end else begin
-                if (~z80_WR_n & z80_addr[2:1] == 2'b11) snd_latch1_ready <= 0;
-                if (~z80_RD_n & (z80_addr[2:1] == 2'b10)) snd_latch2_ready <= 0;
+            if (~z80_WR_n & z80_addr[7:0] == 8'h80) begin
+                sample_addr <= { 8'h00, z80_dout };
+                sample_addr_wr <= 2'b01;
             end
+
+            if (~z80_WR_n & z80_addr[7:0] == 8'h81) begin
+                sample_addr <= { z80_dout, 8'h00 };
+                sample_addr_wr <= 2'b10;
+            end
+
+            if (~z80_WR_n & z80_addr[7:0] == 8'h82) begin
+                sample_out <= z80_dout;
+                sample_inc <= 1;
+            end
+
+            if (~z80_WR_n & z80_addr[7:0] == 8'h83) snd_latch1_ready <= 0;
         end
     end
 

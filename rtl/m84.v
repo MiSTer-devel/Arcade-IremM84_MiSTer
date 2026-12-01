@@ -223,7 +223,6 @@ wire DBEN = io_rd | io_wr | mem_rd | mem_wr;
 
 wire TNSL;
 
-wire m84 = board_cfg.m84;
 
 wire [19:0] cpu_mem_addr = { cpu_addr[19:1], 1'b0 }; // word-aligned CPU address
 wire [1:0]  cpu_be = { ~cpu_n_ube, ~cpu_addr[0] };    // [0]=low byte (A0==0), [1]=high byte
@@ -568,7 +567,8 @@ wire COIN0 = sys_flags[0];
 wire COIN1 = sys_flags[1];
 wire SOFT_NL = ~sys_flags[2];
 wire CBLK = sys_flags[3];
-wire BRQ = ~m84 & ~sys_flags[4];
+wire BRQ = 1'b0;   // M84: the Z80 never requests the bus
+
 wire BANK = sys_flags[5];
 wire NL = SOFT_NL ^ dip_sw[8];
 
@@ -820,7 +820,6 @@ board_b_d board_b_d(
     .en_layer_b(en_layer_b),
     .en_palette(en_layer_palette),
 
-    .m84(m84),
 
     .ssbus_a_ram0(ssb[SSIDX_LAYER_A_RAM0 + 0]),
     .ssbus_a_ram1(ssb[SSIDX_LAYER_A_RAM0 + 1]),
@@ -881,7 +880,6 @@ sound sound(
 
     .pause(paused),
 
-    .m84(m84),
 
     .video_timing(video_timing),
 

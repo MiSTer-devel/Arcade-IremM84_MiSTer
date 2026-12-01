@@ -19,7 +19,8 @@
 //============================================================================
 
 module board_b_d_layer #(
-    parameter SS_IDX_RAM0 = -1
+    parameter SS_IDX_RAM0 = -1,
+    parameter HOFFSET = 0       // horizontal pixel pipeline offset (MAME hharryu: layer A 4, layer B 6)
 ) (
     input CLK_32M,
     input CE_PIX,
@@ -55,7 +56,6 @@ module board_b_d_layer #(
     input enabled,
     input paused,
 
-    input m84,
 
     // savestate: one chunk per VRAM bank (indices SS_IDX_RAM0+0..3) plus the
     // scroll/pixel-pipeline registers
@@ -193,7 +193,7 @@ kna6034201 kna6034201(
 );
 
 wire [8:0] SV = VE + adj_v;
-wire [8:0] SH = ( ( m84 ? HE - 9'd4 : HE ) + adj_h ) ^ { 6'b0, {3{NL}} };
+wire [8:0] SH = ( ( HE - HOFFSET[8:0] ) + adj_h ) ^ { 6'b0, {3{NL}} };
 
 reg [8:0] adj_v;
 reg [8:0] adj_h;
@@ -300,24 +300,14 @@ always @(posedge CLK_32M) begin
         endcase
     end else if (CE_PIX) begin
         if (SH[2:0] == 2'b001) begin
-            if (m84) begin
-                COD <= attrib_0;
-                {VREV, HREV1} <= attrib_1[6:5];
-            end else begin
-                COD <= { 2'b00, attrib_0[13:0]};
-                { VREV, HREV1 } <= attrib_0[15:14];
-            end
+            COD <= attrib_0;
+            {VREV, HREV1} <= attrib_1[6:5];
             do_rom <= 1;
         end
         if (SH[2:0] == 3'b111) begin
             COL <= attrib_1[3:0];
-            if (m84) begin
-                CP15 <= attrib_1[8];
-                CP8 <= attrib_1[7];
-            end else begin
-                CP15 <= attrib_1[7];
-                CP8 <= attrib_1[6];
-            end
+            CP15 <= attrib_1[8];
+            CP8 <= attrib_1[7];
             HREV2 <= HREV1;
         end
     end

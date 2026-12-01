@@ -65,7 +65,6 @@ module board_b_d (
     input en_layer_b,
     input en_palette,
 
-    input m84,
 
     // savestates
     ssbus_if.slave ssbus_a_ram0,
@@ -121,7 +120,6 @@ board_b_d_sdram board_b_d_sdram(
     .clk_ram(CLK_96M),
     .clk(CLK_32M),
 
-    .m84(m84),
 
     .addr_a(addr_a),
     .data_a(data_a),
@@ -139,7 +137,7 @@ board_b_d_sdram board_b_d_sdram(
     .sdr_rdy(sdr_rdy)
 );
 
-board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_A_RAM0)) layer_a(
+board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_A_RAM0), .HOFFSET(4)) layer_a(
     .CLK_32M(CLK_32M),
     .CE_PIX(CE_PIX),
 
@@ -174,7 +172,6 @@ board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_A_RAM0)) layer_a(
     .enabled(en_layer_a),
     .paused(paused),
 
-    .m84(m84),
 
     .ssbus_ram0(ssbus_a_ram0),
     .ssbus_ram1(ssbus_a_ram1),
@@ -185,7 +182,7 @@ board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_A_RAM0)) layer_a(
 );
 
 
-board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_B_RAM0)) layer_b(
+board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_B_RAM0), .HOFFSET(6)) layer_b(
     .CLK_32M(CLK_32M),
     .CE_PIX(CE_PIX),
 
@@ -220,7 +217,6 @@ board_b_d_layer #(.SS_IDX_RAM0(SSIDX_LAYER_B_RAM0)) layer_b(
     .enabled(en_layer_b),
     .paused(paused),
 
-    .m84(m84),
 
     .ssbus_ram0(ssbus_b_ram0),
     .ssbus_ram1(ssbus_b_ram1),
