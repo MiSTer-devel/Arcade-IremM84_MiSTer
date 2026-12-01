@@ -182,6 +182,9 @@ logic [3:0] ic66[256] = '{
 // the sim/ build fails to elaborate).  These are constant lookup tables that
 // nothing else ever drives, so a variable with a static initialiser is the same
 // ROM to both tools.
+// ic75 is the M84-B-B (Ken-Go / Cosmic Cop / Gallop) PROM ken_b-4p-.ic24, CRC 526f10ca.
+// It differs from the M72/M81/M84-B-A PROM (a4f2c4bc) only in that INT_D goes high
+// at H=240h instead of 280h (entries 48h-4Fh), i.e. HINT fires 64 pixels earlier.
 logic [3:0] ic75[256] = '{
     4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF,
     4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF,
@@ -189,7 +192,7 @@ logic [3:0] ic75[256] = '{
     4'hB, 4'hB, 4'hB, 4'hB, 4'hB, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA,
     4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA,
     4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA,
-    4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hA, 4'hE, 4'hE, 4'hE, 4'hE,
+    4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hE,
     4'hE, 4'hE, 4'hE, 4'hE, 4'hE, 4'hF, 4'hF, 4'hF, 4'hF, 4'hD, 4'hD, 4'h9,
     4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF,
     4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF, 4'hF,
