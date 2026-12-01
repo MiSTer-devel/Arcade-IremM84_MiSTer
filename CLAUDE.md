@@ -68,17 +68,17 @@ custom-chip reverse engineering.
 runs multiple board variants.
 
 ### MRA files
-`docs/irem_m72_mra/`, `irem_m84_mra/`, etc. hold the `.mra` XML that tells MiSTer how to
-assemble each game's ROM set (part order, region interleaving, `board_cfg` bytes, DIP
-definitions). Adding/fixing game support usually means editing both RTL region handling and
-the relevant `.mra`.
+`releases/` holds the `.mra` XML that tells MiSTer how to assemble each game's ROM set (part
+order, region interleaving, `board_cfg` bytes, DIP definitions), in the loader format
+`rtl/rom.sv` parses. On this branch: Ken-Go (World) and Cosmic Cop (World), with MAME's clones
+in `releases/_alternatives/` (Lightning Swords, Ken-Go (Japan); Gallop (Japan, M84 hardware)).
+Adding/fixing game support usually means editing both RTL region handling and the `.mra`.
 
 ## Simulation & test ROMs (this `simulator` branch)
 
 - **`sim/`** — a Verilator+ImGui/SDL2 simulator for the core (see `sim/README.md`).
   Build with `cd sim && make sim` (homebrew verilator + sdl2; capstone optional).
-  Runs games from `roms/` zips via the loader-format MRAs in `releases/` (the MRAs under
-  `docs/` are the old flat format and do NOT work with `rtl/rom.sv`). Headless JSON server
+  Runs games from `roms/` zips via the MRAs in `releases/`. Headless JSON server
   mode (`./sim --server`) for scripted testing. The V35 is compiled directly by Verilator
   (`sim/Makefile` V35_CORE); `sim_top.sv` repacks its registers into the CPU-window vector.
   Key sim-vs-hardware notes: `rtl/sdram.sv` channels use edge-detected req + 1-cycle rdy

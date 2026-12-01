@@ -19,20 +19,16 @@ directly. The Z80 sound CPU is the native-Verilog tv80 (`rtl/tv80/`).
 ## Running
 
 ```sh
-./sim                 # GUI, loads hharryu by default
-./sim dbreed          # GUI, named game
+./sim                 # GUI, loads kengo by default
+./sim cosmccop        # GUI, named game
 ./sim path/to.mra     # GUI, arbitrary (loader-format) MRA
 ./sim --server        # headless JSON server on stdin/stdout
 ```
 
 Games are loaded from zips in `../roms` (override with `M72_ROM_DIR`).
-Registered games: `dbreed`, `hharryu` (via `releases/*.mra`), `hharryb`,
-`hharryb2` (hand-coded loaders), `testbed` (testroms build on the hharryu
-board).  Note: `hharry` (World) is native M81 hardware which the core does not
-implement; `hharryb2` is `MACHINE_NOT_WORKING` in MAME and renders imperfectly.
-
-Only the loader-format MRAs in `releases/` work — the ones under `docs/` are
-the older flat format.
+Registered games: `kengo`, `cosmccop` (via `releases/*.mra`). The
+alternatives in `releases/_alternatives/` load by path (`./sim path/to.mra`,
+or `sim.load_mra`).
 
 GUI keys: arrows = joystick, `1` = start, `5` = coin, LShift/Z/X/C = buttons,
 F12 = screenshot.
@@ -44,7 +40,7 @@ One JSON object per line on stdin, one response per line on stdout:
 ```sh
 printf '%s\n' \
   '{"id":1,"method":"sim.initialize","params":{"headless":true}}' \
-  '{"id":2,"method":"sim.load_game","params":{"name":"hharryu"}}' \
+  '{"id":2,"method":"sim.load_game","params":{"name":"kengo"}}' \
   '{"id":3,"method":"sim.reset","params":{"cycles":100}}' \
   '{"id":4,"method":"sim.run_frames","params":{"count":600}}' \
   '{"id":5,"method":"video.screenshot","params":{"path":"shot.png"}}' \
@@ -72,9 +68,8 @@ and `and`/`or`/`not` combinators.
 ROM at word address 0x1F800 (linear 0x3F000, matching `testroms/comms.c`) and
 emulates the PicoROM byte protocol by watching CPU ROM reads.  Use
 `debug_link.write` / `debug_link.read` (hex string payloads) to talk to a test
-ROM built from `testroms/` (source on the `testrom` branch).  Load it with
-`sim.load_game testbed` — CPU ROMs come from `../testroms/build/testbed/hharryu/`
-by name, GFX/sound from the hharryu/hharry zips by CRC.
+ROM built from `testroms/` (source on the `testrom` branch). Those test ROMs
+target the V30 boards; this branch has no `testbed` game.
 
 ## Notes / current limitations
 

@@ -13,7 +13,10 @@ the V30 games are on `main`.
 |Name|Region|Notes|
 |---|---|---|
 |Ken-Go|World|M84 hardware, V35 in secure mode (opcode table loaded from the MRA).|
+|Ken-Go|Japan|Alternative, as Ken-Go (World).|
+|Lightning Swords|World|Alternative, as Ken-Go (World).|
 |Cosmic Cop|World|M84 hardware, plain V35.|
+|Armed Police Unit Gallop|Japan|Alternative, as Cosmic Cop (M84 hardware set; the M72 set is not supported).|
 
 ## Video Modes
 All of these games output a 256 line signal at 55.02hz, that can be difficult for some consumer CRTs to sync too and the refresh rate can cause irregular scrolling on some digital displays. The core offers three additional refresh rates: 50hz, 57hz and 60hz. These will slow down or speed up gameplay, but sound playback will remain uneffected.
