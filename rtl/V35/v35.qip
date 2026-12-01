@@ -15,4 +15,4 @@ set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) v
 set_global_assignment -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) v35.sv ]
 # Quartus 17.1's auto ROM recognition crashes on the loader's decode-table functions
 # (nuBoard fpga/v35s/synth/quartus/v35s.tcl, from before nuV35)
-set_instance_assignment -name AUTO_ROM_RECOGNITION OFF -to "emu:emu|m72:m72|V35:v35|v35_top:core|v35_loader:loader"
+set_instance_assignment -name AUTO_ROM_RECOGNITION OFF -to "emu:emu|m84:m84|V35:v35|v35_top:core|v35_loader:loader"

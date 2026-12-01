@@ -1,13 +1,13 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - Verilator simulation top
+//  Irem M84 for MiSTer FPGA - Verilator simulation top
 //
 //  Replaces the MiSTer emu/sys_top wrapper for simulation: instantiates the
-//  m72 core and rom_loader directly, exposes the three SDRAM channels to the
+//  m84 core and rom_loader directly, exposes the three SDRAM channels to the
 //  C++ harness (SimSDRAM models the controller), and mirrors the essential
-//  glue from Arcade-IremM72.sv (ch3 mux, input negation, hiscore tie-off).
+//  glue from Arcade-IremM84.sv (ch3 mux, input negation, hiscore tie-off).
 //============================================================================
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 // Sim savestate build stamp (ASCII, mirrors MiSTer's `BUILD_DATE).  The sim
 // has no build_id.v; the Makefile may inject a date via -DSIM_SS_VERSION,
@@ -31,7 +31,7 @@ module sim_top(
     output      [7:0] green,
     output      [7:0] blue,
 
-    // inputs, active-high from C++ (negated here, mirroring Arcade-IremM72.sv)
+    // inputs, active-high from C++ (negated here, mirroring Arcade-IremM84.sv)
     input       [3:0] p1_joystick,    // up, down, left, right
     input       [3:0] p2_joystick,
     input       [3:0] p1_buttons,     // a, b, x, y
@@ -111,7 +111,7 @@ module sim_top(
 );
 
 ///////////////////////////////////////////////////////////////////////
-// ROM loading (mirrors Arcade-IremM72.sv lines 328-398)
+// ROM loading (mirrors Arcade-IremM84.sv lines 328-398)
 ///////////////////////////////////////////////////////////////////////
 
 wire [19:0] bram_addr;
@@ -193,16 +193,16 @@ assign ddr_host.busy = ddr_busy;
 // {PSW,PC,DS0,SS,PS,DS1,IY,IX,BP,SP,BW,DW,CW,AW}. The general registers are the current bank's
 // words of the register RAM (PSW.RB; AW at word 0Fh down to IY at 08h, rtl/V35/v35_regram.sv);
 // PC is the opcode's linear address (ir_addr_c) less PS*16.
-wire [15:0] v35_psw = m72_inst.v35.core.eu.psw;
-wire [15:0] v35_ps  = m72_inst.v35.core.eu.ps;
-wire [15:0] v35_ss  = m72_inst.v35.core.eu.ss;
-wire [15:0] v35_ds0 = m72_inst.v35.core.eu.ds0;
-wire [15:0] v35_ds1 = m72_inst.v35.core.eu.ds1;
-wire [19:0] v35_lin = m72_inst.v35.core.ir_addr_c;
+wire [15:0] v35_psw = m84_inst.v35.core.eu.psw;
+wire [15:0] v35_ps  = m84_inst.v35.core.eu.ps;
+wire [15:0] v35_ss  = m84_inst.v35.core.eu.ss;
+wire [15:0] v35_ds0 = m84_inst.v35.core.eu.ds0;
+wire [15:0] v35_ds1 = m84_inst.v35.core.eu.ds1;
+wire [19:0] v35_lin = m84_inst.v35.core.ir_addr_c;
 wire [2:0]  v35_rb  = v35_psw[14:12];
 
 function automatic [15:0] v35_reg(input [3:0] slot);
-    v35_reg = { m72_inst.v35.core.regram.ao[{v35_rb, slot}], m72_inst.v35.core.regram.ae[{v35_rb, slot}] };
+    v35_reg = { m84_inst.v35.core.regram.ao[{v35_rb, slot}], m84_inst.v35.core.regram.ae[{v35_rb, slot}] };
 endfunction
 
 wire [15:0] v35_pc = 16'(v35_lin - {v35_ps, 4'd0});
@@ -215,7 +215,7 @@ assign dbg_cpu_ip = v35_pc;
 assign dbg_cpu_opcode = 8'd0;
 assign dbg_sdr_cpu_code = 1'b0;
 
-m72 #(.SS_VERSION(`SIM_SS_VERSION)) m72_inst(
+m84 #(.SS_VERSION(`SIM_SS_VERSION)) m84_inst(
     .CLK_32M(clk_32m),
     .CLK_96M(clk_96m),
     .ce_pix(ce_pixel),

@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - PAL address decoders
+//  Irem M84 for MiSTer FPGA - PAL address decoders
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -20,7 +20,7 @@
 
 // http://wiki.pldarchive.co.uk/index.php?title=M72-R-3A
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 module address_translator
 (

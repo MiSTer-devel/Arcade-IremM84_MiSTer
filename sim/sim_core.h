@@ -12,7 +12,7 @@
 #include "sim_memory.h"
 
 class VerilatedContext;
-class M72;
+class M84;
 class VerilatedFstC;
 class SimSDRAM;
 class SimDDR;
@@ -61,7 +61,7 @@ class SimCore
 {
   public:
     // Public members that external code needs access to
-    M72 *mTop;
+    M84 *mTop;
     std::unique_ptr<SimVideo> mVideo;
     std::unique_ptr<SimSDRAM> mSDRAM;
     std::unique_ptr<SimDDR> mDDRMemory; // savestate slot window

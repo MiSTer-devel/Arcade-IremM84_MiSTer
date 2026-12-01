@@ -83,7 +83,7 @@ LDLIBS=$(shell pkg-config --libs sdl2) $(CAPSTONE_LIBS)
 
 NETLISTS =
 
-HDL_SRC  = ../rtl/m72_pkg.sv
+HDL_SRC  = ../rtl/m84_pkg.sv
 # Savestate infrastructure: ssbus_if/ddr_if interfaces + streamer + primitives
 HDL_SRC += ../rtl/savestates.sv ../rtl/ddram.sv ../rtl/memory_stream.sv ../rtl/ram.sv
 # V35 CPU (nuV35, rtl/V35): packages first, then the core, then the adapter
@@ -91,7 +91,7 @@ V35_CORE = v35_front_pkg v35_pkg v35_fn_pkg v35_bus v35_queue v35_loader v35_use
            v35_regram v35_sfr v35_refresh v35_ss v35_top v35
 HDL_SRC += $(patsubst %,../rtl/V35/%.sv,$(V35_CORE))
 V35_DEPS = $(wildcard ../rtl/V35/*.svh) $(wildcard ../rtl/V35/*.hex)
-HDL_SRC += ../rtl/m72.v ../rtl/pal.sv
+HDL_SRC += ../rtl/m84.v ../rtl/pal.sv
 HDL_SRC += ../rtl/kna70h015.sv ../rtl/kna91h014.v ../rtl/kna6034201.v
 HDL_SRC += ../rtl/board_b_d.sv ../rtl/board_b_d_layer.sv ../rtl/board_b_d_sdram.sv
 HDL_SRC += ../rtl/sprite.sv
@@ -117,11 +117,11 @@ all: sim
 netlists:
 	scripts/gen_vhdl_netlists.sh
 
-$(VERILATED_DIR)/M72.mk: $(HDL_SRC) $(V35_DEPS) Makefile
-	$(VERILATOR) $(VERILATOR_ARGS) -o M72 --prefix M72 --top sim_top $(HDL_SRC)
+$(VERILATED_DIR)/M84.mk: $(HDL_SRC) $(V35_DEPS) Makefile
+	$(VERILATOR) $(VERILATOR_ARGS) -o M84 --prefix M84 --top sim_top $(HDL_SRC)
 
-$(VERILATED_DIR)/M72__ALL.a: $(VERILATED_DIR)/M72.mk $(HDL_SRC) $(V35_DEPS)
-	$(MAKE) -C $(VERILATED_DIR) -f M72.mk
+$(VERILATED_DIR)/M84__ALL.a: $(VERILATED_DIR)/M84.mk $(HDL_SRC) $(V35_DEPS)
+	$(MAKE) -C $(VERILATED_DIR) -f M84.mk
 
 $(OBJ_DIR)/%.o: %.cpp
 	@mkdir -p $(dir $@)
@@ -131,9 +131,9 @@ $(OBJ_DIR)/verilator/%.o: $(VERILATOR_INC)/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) -o $@ -c $< $(CPPFLAGS)
 
-$(OBJS): $(VERILATED_DIR)/M72__ALL.a
+$(OBJS): $(VERILATED_DIR)/M84__ALL.a
 
-sim: $(OBJS) $(VERILATOR_OBJS) $(VERILATED_DIR)/M72__ALL.a
+sim: $(OBJS) $(VERILATOR_OBJS) $(VERILATED_DIR)/M84__ALL.a
 	$(CXX) -o $@ $^ $(CPPFLAGS) $(LDFLAGS) $(LDLIBS) -lpthread -lz
 
 validate_mra: validate_mra.cpp mra_loader.cpp file_search.cpp third_party/miniz.cpp third_party/pugixml.cpp

@@ -5,8 +5,8 @@
 #include "sim_controller.h"
 #include "sim_core.h"
 #include "sim_hierarchy.h"
-#include "M72.h"
-#include "M72___024root.h"
+#include "M84.h"
+#include "M84___024root.h"
 #include "verilated_fst_c.h"
 #include "sim_sdram.h"
 
@@ -215,7 +215,7 @@ void UiGameChanged()
     char title[64];
     const char *name = gSimCore.GetGameName();
 
-    snprintf(title, sizeof(title), "M72 - %s", name);
+    snprintf(title, sizeof(title), "M84 - %s", name);
     ImguiSetTitle(title);
     RefreshMemoryWindows();
     gRefreshStateFiles = true;
@@ -258,7 +258,7 @@ void UiDraw()
         // Save/Restore State Section
         ImGui::Text("Save/Restore State");
 
-        static char sStateFilename[256] = "state.m72state";
+        static char sStateFilename[256] = "state.m84state";
         ImGui::InputText("State Filename", sStateFilename, sizeof(sStateFilename));
 
         static std::vector<std::string> sStateFiles;
@@ -269,13 +269,13 @@ void UiDraw()
         {
             auto listResult = gSimController.ListStates();
             sStateFiles = listResult.ok ? listResult.value.mStates : std::vector<std::string>{};
-            std::string autoName = sStateFiles.size() < 1000 ? "000.m72state" : "999.m72state";
+            std::string autoName = sStateFiles.size() < 1000 ? "000.m84state" : "999.m84state";
             if (!sStateFiles.empty())
             {
                 for (int i = 0; i < 1000; i++)
                 {
                     char candidate[32];
-                    snprintf(candidate, sizeof(candidate), "%03d.m72state", i);
+                    snprintf(candidate, sizeof(candidate), "%03d.m84state", i);
                     if (std::find(sStateFiles.begin(), sStateFiles.end(), candidate) == sStateFiles.end())
                     {
                         autoName = candidate;
@@ -290,11 +290,11 @@ void UiDraw()
 
         if (ImGui::Button("Save State"))
         {
-            // Ensure filename has .m72state extension
+            // Ensure filename has .m84state extension
             std::string filename = sStateFilename;
-            if (filename.size() < 9 || filename.substr(filename.size() - 9) != ".m72state")
+            if (filename.size() < 9 || filename.substr(filename.size() - 9) != ".m84state")
             {
-                filename += ".m72state";
+                filename += ".m84state";
                 strncpy(sStateFilename, filename.c_str(), sizeof(sStateFilename) - 1);
                 sStateFilename[sizeof(sStateFilename) - 1] = '\0';
             }
@@ -318,7 +318,7 @@ void UiDraw()
                 for (int i = 0; i < 1000; i++)
                 {
                     char candidate[32];
-                    snprintf(candidate, sizeof(candidate), "%03d.m72state", i);
+                    snprintf(candidate, sizeof(candidate), "%03d.m84state", i);
                     if (std::find(sStateFiles.begin(), sStateFiles.end(), candidate) == sStateFiles.end())
                     {
                         autoName = candidate;
@@ -350,7 +350,7 @@ void UiDraw()
         }
         else
         {
-            ImGui::Text("No state files found (*.m72state)");
+            ImGui::Text("No state files found (*.m84state)");
         }
 
         ImGui::Separator();

@@ -1,6 +1,6 @@
-# M72 Simulator
+# M84 Simulator
 
-A Verilator-based simulator for the Irem M72/M84 core: run and test the core
+A Verilator-based simulator for the Irem M84 core: run and test the core
 without FPGA hardware.  Ported from the Arcade-IGSPGM simulator.
 
 ## Building
@@ -25,7 +25,7 @@ directly. The Z80 sound CPU is the native-Verilog tv80 (`rtl/tv80/`).
 ./sim --server        # headless JSON server on stdin/stdout
 ```
 
-Games are loaded from zips in `../roms` (override with `M72_ROM_DIR`).
+Games are loaded from zips in `../roms` (override with `M84_ROM_DIR`).
 Registered games: `kengo`, `cosmccop` (via `releases/*.mra`). The
 alternatives in `releases/_alternatives/` load by path (`./sim path/to.mra`,
 or `sim.load_mra`).
@@ -51,7 +51,7 @@ Method families: `sim.*` (initialize/load_game/load_mra/reset/run_cycles/
 run_frames/run_until/status/shutdown), `cpu.get_state`, `memory.*`
 (read/write/list_regions), `signal.*` (read/list — VPI hierarchical names or
 builtin aliases), `input.*` (set/clear/press/set_dipswitch/get_state),
-`state.*` (save/load `.m72state` files via the core's savestate machinery,
+`state.*` (save/load `.m84state` files via the core's savestate machinery,
 see `../docs/savestates.md`; `nvram.*` still returns "unsupported"),
 `trace.*` (FST), `audio_capture.*` (WAV),
 `video.screenshot/set_flip`, `debug_link.*` (PicoROM emulation), `gui.*`
@@ -74,17 +74,17 @@ target the V30 boards; this branch has no `testbed` game.
 ## Notes / current limitations
 
 - Save states: fully wired for R-Type (`state.save`/`state.load`, GUI state
-  window, `states/<game>/NNN.m72state`).  Other games' extra hardware (MCU,
+  window, `states/<game>/NNN.m84state`).  Other games' extra hardware (MCU,
   samples, mailbox) and the YM2151 are not saved yet — see
   `../docs/savestates.md` for the section map, debug signals
-  (`ss_state_out`, `ss_stream_*`, ...) and `M72_STATE_*` env knobs.
+  (`ss_state_out`, `ss_stream_*`, ...) and `M84_STATE_*` env knobs.
 - nvram/hiscore: not wired into the sim (hiscore module is MiSTer-side).
 - The V30 CPU window shows CS:IP/opcode (+ capstone disasm); full register
   export isn't available from the netlist.
 - Audio capture writes 50 kHz stereo WAV (`audio_capture.start/stop`).
 - The **Sound Commands** window logs every byte the main CPU writes to the Z80
   sound latch, decoded against the sound driver's command table read live out
-  of the sound RAM (R-Type; other games get raw bytes).  `M72_SOUND_LOG=1`
+  of the sound RAM (R-Type; other games get raw bytes).  `M84_SOUND_LOG=1`
   mirrors the same log to stderr for headless runs.  See
   `../docs/rtype_sound_commands.md`.
 - One sim tick = one CLK_32M cycle (three CLK_96M cycles); `sim.run_cycles`

@@ -4,15 +4,15 @@
 #include <string>
 
 // Forward declarations
-class M72;
+class M84;
 class SimDDR;
 
 // Save-state manager: drives the core's ss_do_save/ss_do_restore handshake
-// and dumps/loads the DDR slot window to .m72state files.
+// and dumps/loads the DDR slot window to .m84state files.
 class SimState
 {
   public:
-    SimState(M72 *top, SimDDR *memory, int offset, int size);
+    SimState(M84 *top, SimDDR *memory, int offset, int size);
 
     // Set the current game name for directory organization
     void SetGameName(const char *gameName);
@@ -32,11 +32,11 @@ class SimState
     // Create state directory if it doesn't exist
     void EnsureStateDirectory();
 
-    // Generate next available state filename (000.m72state, 001.m72state, ...)
+    // Generate next available state filename (000.m84state, 001.m84state, ...)
     std::string GenerateNextStateName();
 
   private:
-    M72 *mTop;
+    M84 *mTop;
     SimDDR *mMemory;
     int mOffset;
     int mSize;

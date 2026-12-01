@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - Common definitions
+//  Irem M84 for MiSTer FPGA - Common definitions
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -18,7 +18,7 @@
 //  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 //============================================================================
 
-package m72_pkg;
+package m84_pkg;
 
     typedef struct packed {
         bit [24:0] base_addr;
@@ -68,7 +68,7 @@ package m72_pkg;
     } video_timing_t;
 
     // Savestate section indices (ssbus chunk ids).
-    parameter int SSIDX_GLOBAL        = 0;   // m72.v: sys_flags, CE counters, paused_v/h
+    parameter int SSIDX_GLOBAL        = 0;   // m84.v: sys_flags, CE counters, paused_v/h
     parameter int SSIDX_WORK_RAM      = 1;   // 64K x 16 CPU work RAM
     parameter int SSIDX_V35           = 2;   // V35 state port, 118h x 16 (rtl/V35/v35_ss.sv)
     parameter int SSIDX_Z80           = 3;   // tv80_auto_ss via auto_save_adaptor2
@@ -83,7 +83,7 @@ package m72_pkg;
     parameter int SSIDX_LAYER_B_RAM0  = 15;  // ..RAM3 = 18
     parameter int SSIDX_LAYER_B_REGS  = 19;
     parameter int SSIDX_PAL_BG        = 20;  // kna91h014 in board_b_d
-    parameter int SSIDX_PAL_OBJ       = 21;  // kna91h014 in m72.v
+    parameter int SSIDX_PAL_OBJ       = 21;  // kna91h014 in m84.v
     parameter int SSIDX_CRTC          = 22;  // kna70h015
     parameter int SSIDX_JT51          = 23;  // jt51_auto_ss via auto_save_adaptor2
     parameter int SSIDX_SAMPLE        = 24;  // sample_rom 18-bit playback pointer

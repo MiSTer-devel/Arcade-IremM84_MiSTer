@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - Video counter generator
+//  Irem M84 for MiSTer FPGA - Video counter generator
 //
 //  Copyright (C) 2022 Martin Donlon
 //

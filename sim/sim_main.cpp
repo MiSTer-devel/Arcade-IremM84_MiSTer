@@ -5,8 +5,8 @@
 #include "sim_video.h"
 #include "sim_hierarchy.h"
 #include "games.h"
-#include "M72.h"
-#include "M72___024root.h"
+#include "M84.h"
+#include "M84___024root.h"
 #include "imgui_wrap.h"
 #include "sim_sdram.h"
 #include "verilated_fst_c.h"
@@ -41,7 +41,7 @@ int main(int argc, char **argv)
         return RunServer(gSimController);
     }
 
-    UiInit("M72 Simulator");
+    UiInit("M84 Simulator");
 
     auto initResult = gSimController.Initialize(false);
     if (!initResult.ok)

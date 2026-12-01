@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - Z80-based sound system
+//  Irem M84 for MiSTer FPGA - Z80-based sound system
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -18,7 +18,7 @@
 //  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 //============================================================================
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 module sound (
     input CLK_32M,
@@ -307,7 +307,7 @@ always @(posedge CLK_32M) begin
         m84_nmi <= 0;
         nmi_counter <= 0;
         // Silence code, not 0: sample_out feeds the DAC through `- 8'h80` in
-        // m72.v, so powering up at 0 would put a full-scale -128 DC on the
+        // m84.v, so powering up at 0 would put a full-scale -128 DC on the
         // output until the Z80 writes its first sample.
         sample_out <= 8'h80;
     end else if (~pause) begin

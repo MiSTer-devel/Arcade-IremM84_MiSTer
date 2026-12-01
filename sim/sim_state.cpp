@@ -1,9 +1,9 @@
 #include "sim_state.h"
-#include "M72.h"
+#include "M84.h"
 #include "sim_ddr.h"
 #include "sim_core.h"
-#include "M72___024root.h"
-#include "M72__Syms.h"
+#include "M84___024root.h"
+#include "M84__Syms.h"
 
 #include <dirent.h>
 #include <algorithm>
@@ -70,11 +70,11 @@ const char *MemoryStreamStateName(uint32_t state)
     }
 }
 
-void PrintStateProgress(const char *op, const char *phase, M72 *top, uint64_t elapsedTicks, const char *prefix = "progress")
+void PrintStateProgress(const char *op, const char *phase, M84 *top, uint64_t elapsedTicks, const char *prefix = "progress")
 {
-    auto &m72 = top->rootp->vlSymsp->TOP__sim_top__m72_inst;
+    auto &m84 = top->rootp->vlSymsp->TOP__sim_top__m84_inst;
     const uint8_t ssState = top->ss_state_out;
-    const uint32_t streamState = m72.__PVT__save_state_data__DOT__memory_stream__DOT__state;
+    const uint32_t streamState = m84.__PVT__save_state_data__DOT__memory_stream__DOT__state;
 
     std::fprintf(stderr,
                  "[sim-state] %s %s: %s elapsed=%" PRIu64
@@ -88,42 +88,42 @@ void PrintStateProgress(const char *op, const char *phase, M72 *top, uint64_t el
                  elapsedTicks,
                  SaveStateStateName(ssState),
                  ssState,
-                 m72.ss_pause,
-                 m72.paused,
-                 m72.ss_read,
-                 m72.ss_write,
-                 m72.v35_ss_parked,
+                 m84.ss_pause,
+                 m84.paused,
+                 m84.ss_read,
+                 m84.ss_write,
+                 m84.v35_ss_parked,
                  MemoryStreamStateName(streamState),
                  streamState,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__is_reading,
-                 m72.save_state_data__DOT____Vcellout__memory_stream__read_req,
-                 m72.save_state_data__DOT____Vcellout__memory_stream__write_req,
-                 m72.save_state_data__DOT____Vcellout__memory_stream__query_req,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index,
-                 m72.save_state_data__DOT____Vcellout__memory_stream__chunk_address,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_width,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__word_counter,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr,
-                 m72.__PVT__save_state_data__DOT__memory_stream__DOT__end_addr,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__is_reading,
+                 m84.save_state_data__DOT____Vcellout__memory_stream__read_req,
+                 m84.save_state_data__DOT____Vcellout__memory_stream__write_req,
+                 m84.save_state_data__DOT____Vcellout__memory_stream__query_req,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index,
+                 m84.save_state_data__DOT____Vcellout__memory_stream__chunk_address,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_width,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__word_counter,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr,
+                 m84.__PVT__save_state_data__DOT__memory_stream__DOT__end_addr,
                  top->ddr_busy,
                  top->ddr_read_complete);
     std::fflush(stderr);
 }
 
-bool TickUntilStateCondition(M72 *top, const char *op, const char *phase, const std::function<bool()> &condition)
+bool TickUntilStateCondition(M84 *top, const char *op, const char *phase, const std::function<bool()> &condition)
 {
-    const uint64_t timeoutTicks = GetEnvU64("M72_STATE_TIMEOUT_TICKS", 20'000'000ull);
-    const uint64_t progressTicks = GetEnvU64("M72_STATE_PROGRESS_TICKS", 500'000ull);
+    const uint64_t timeoutTicks = GetEnvU64("M84_STATE_TIMEOUT_TICKS", 20'000'000ull);
+    const uint64_t progressTicks = GetEnvU64("M84_STATE_PROGRESS_TICKS", 500'000ull);
     const uint64_t startTicks = gSimCore.GetTotalTicks();
     uint64_t lastProgressTicks = startTicks;
     uint8_t lastSsState = top->ss_state_out;
 
     PrintStateProgress(op, phase, top, 0, "start");
 
-    // Set M72_STATE_SECTION_TRACE=1 to log each savestate section as memory_stream
+    // Set M84_STATE_SECTION_TRACE=1 to log each savestate section as memory_stream
     // writes (save) or parses (restore) it - useful for diagnosing stream desyncs.
-    const bool sectionTrace = GetEnvU64("M72_STATE_SECTION_TRACE", 0) != 0;
+    const bool sectionTrace = GetEnvU64("M84_STATE_SECTION_TRACE", 0) != 0;
     uint32_t prevStreamState = 0xffffffff;
 
     while (!condition())
@@ -136,17 +136,17 @@ bool TickUntilStateCondition(M72 *top, const char *op, const char *phase, const 
 
         if (sectionTrace)
         {
-            auto &m72 = top->rootp->vlSymsp->TOP__sim_top__m72_inst;
-            const uint32_t ms = m72.__PVT__save_state_data__DOT__memory_stream__DOT__state;
+            auto &m84 = top->rootp->vlSymsp->TOP__sim_top__m84_inst;
+            const uint32_t ms = m84.__PVT__save_state_data__DOT__memory_stream__DOT__state;
             // QUERY_SCATTER_WAIT(12): a section header was just parsed during restore.
             if (ms == 12 && prevStreamState != 12)
             {
                 std::fprintf(stderr,
                     "[section] idx=%u width=%u remaining=%u current=0x%08x\n",
-                    m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index,
-                    m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_width,
-                    m72.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining,
-                    m72.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr);
+                    m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index,
+                    m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_width,
+                    m84.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining,
+                    m84.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr);
             }
             prevStreamState = ms;
         }
@@ -176,7 +176,7 @@ bool TickUntilStateCondition(M72 *top, const char *op, const char *phase, const 
 }
 } // namespace
 
-SimState::SimState(M72 *top, SimDDR *memory, int offset, int size)
+SimState::SimState(M84 *top, SimDDR *memory, int offset, int size)
     : mTop(top), mMemory(memory), mOffset(offset), mSize(size), mGameName("unknown")
 {
 }
@@ -259,7 +259,7 @@ bool SimState::RestoreState(const char *filename)
         return false;
 
     {
-        uint64_t fileVer = mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.ss_restored_version;
+        uint64_t fileVer = mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.ss_restored_version;
         // SV string literals are packed big-endian (first char in the high byte);
         // decode MSB-first and skip leading nulls from the zero-extension.
         char ascii[9] = {0};
@@ -293,7 +293,7 @@ std::vector<std::string> SimState::GetStateFiles()
     while ((entry = readdir(dir)) != nullptr)
     {
         std::string filename = entry->d_name;
-        if (filename.size() > 9 && filename.substr(filename.size() - 9) == ".m72state")
+        if (filename.size() > 9 && filename.substr(filename.size() - 9) == ".m84state")
         {
             files.push_back(filename);
         }
@@ -311,12 +311,12 @@ std::string SimState::GenerateNextStateName()
     for (int nextNum = 0; nextNum < 1000; nextNum++)
     {
         std::stringstream ss;
-        ss << std::setfill('0') << std::setw(3) << nextNum << ".m72state";
+        ss << std::setfill('0') << std::setw(3) << nextNum << ".m84state";
         if (std::find(existingFiles.begin(), existingFiles.end(), ss.str()) == existingFiles.end())
         {
             return ss.str();
         }
     }
 
-    return "999.m72state";
+    return "999.m84state";
 }

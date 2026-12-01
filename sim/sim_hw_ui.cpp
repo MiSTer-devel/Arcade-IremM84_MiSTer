@@ -1,8 +1,8 @@
 #include "imgui_wrap.h"
 #include "sim_core.h"
 #include "sim_hierarchy.h"
-#include "M72.h"
-#include "M72___024root.h"
+#include "M84.h"
+#include "M84___024root.h"
 
 #ifdef HAVE_CAPSTONE
 #include <capstone/capstone.h>

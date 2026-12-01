@@ -7,7 +7,7 @@
 //  read, so uncached ROM reads could not keep the CPU at speed.
 //============================================================================
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 module rom_cache(
     input clk,

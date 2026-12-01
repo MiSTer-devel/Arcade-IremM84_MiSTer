@@ -15,9 +15,9 @@
 #include "sim_video.h"
 #include "testrom_gui.h"
 
-#include "M72.h"
-#include "M72___024root.h"
-#include "M72__Syms.h"
+#include "M84.h"
+#include "M84___024root.h"
+#include "M84__Syms.h"
 #include "verilated.h"
 
 #include "vltstd/vpi_user.h"
@@ -130,7 +130,7 @@ ControllerResult<EmptyResult> SimController::Initialize(bool headless)
     gSimCore.Init();
     gFileSearch.AddSearchPath(".");
 
-    // Savestate DDR slot window (matches SS_DDR_BASE in rtl/m72_pkg.sv; the
+    // Savestate DDR slot window (matches SS_DDR_BASE in rtl/m84_pkg.sv; the
     // 1MB dump comfortably covers the ~300KB payload of slot 0)
     constexpr int kStateOffset = 0x3E000000;
     constexpr int kStateSize = 1 * 1024 * 1024;
@@ -708,13 +708,13 @@ ControllerResult<EmptyResult> SimController::LoadState(const std::string &filena
 ControllerResult<EmptyResult> SimController::SaveNvram(const std::string &filename)
 {
     (void)filename;
-    return ControllerResult<EmptyResult>::Failure("unsupported", "nvram/hiscore is not wired up in the M72 sim yet");
+    return ControllerResult<EmptyResult>::Failure("unsupported", "nvram/hiscore is not wired up in the M84 sim yet");
 }
 
 ControllerResult<EmptyResult> SimController::LoadNvram(const std::string &filename)
 {
     (void)filename;
-    return ControllerResult<EmptyResult>::Failure("unsupported", "nvram/hiscore is not wired up in the M72 sim yet");
+    return ControllerResult<EmptyResult>::Failure("unsupported", "nvram/hiscore is not wired up in the M84 sim yet");
 }
 
 ControllerResult<EmptyResult> SimController::StartTrace(const std::string &filename, int depth)
@@ -926,42 +926,42 @@ ControllerResult<SignalReadResult> SimController::ReadSignalValueBuiltin(const s
     }
     else if (signal == "ss_pause")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.ss_pause;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.ss_pause;
     }
     else if (signal == "ss_paused")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.paused;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.paused;
     }
     else if (signal == "ss_read")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.ss_read;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.ss_read;
     }
     else if (signal == "ss_write")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.ss_write;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.ss_write;
     }
     else if (signal == "ss_v35_parked")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.v35_ss_parked;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.v35_ss_parked;
     }
     else if (signal == "ss_stream_state")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.__PVT__save_state_data__DOT__memory_stream__DOT__state;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.__PVT__save_state_data__DOT__memory_stream__DOT__state;
         result.mWidth = 32;
     }
     else if (signal == "ss_stream_chunk_index")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_index;
         result.mWidth = 8;
     }
     else if (signal == "ss_stream_chunk_remaining")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.__PVT__save_state_data__DOT__memory_stream__DOT__chunk_remaining;
         result.mWidth = 32;
     }
     else if (signal == "ss_stream_current_addr")
     {
-        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr;
+        result.mValue = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst.__PVT__save_state_data__DOT__memory_stream__DOT__current_addr;
         result.mWidth = 32;
     }
     else

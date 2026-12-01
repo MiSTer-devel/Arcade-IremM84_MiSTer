@@ -127,7 +127,7 @@ ds_v30.txt:
 
 ## 3. Simulator (Verilator, `sim/`)
 
-Build: `cd sim && make sim` (binary is `sim`, **not** `M72`). Headless JSON server:
+Build: `cd sim && make sim` (binary is `sim`, **not** `M84`). Headless JSON server:
 `./sim --server`, one JSON object per line on stdin, one response per line on
 stdout. See `sim/README.md`.
 
@@ -156,7 +156,7 @@ SAMPLE_ROM VRAM_A VRAM_B`. dbreed uses `board_cfg.memory_map = 2` (work RAM at
 ### Gotchas (each cost real time — read these)
 
 - **`state.save`/`state.load` use field `filename`, not `path`.** Pass a bare name
-  (e.g. `"d40.m72state"`); the saver prepends `states/<game>/`.
+  (e.g. `"d40.m84state"`); the saver prepends `states/<game>/`.
 - **`trace.start` uses `filename` + `depth`.** The filename buffer is `char[64]`, so
   use a short name in the sim cwd (e.g. `"hs.fst"`) and move it afterwards; a long
   absolute path silently fails to open. `depth: 99` captures the full hierarchy.
@@ -169,7 +169,7 @@ SAMPLE_ROM VRAM_A VRAM_B`. dbreed uses `board_cfg.memory_map = 2` (work RAM at
   return `invalid_signal`. To poll an internal reg, add `/* verilator public_flat */`
   to its declaration and rebuild. Otherwise capture it in an FST.
 - The FST time axis is not wall-clock; treat timestamps as monotonic ordering.
-- SDRAM-stall catch-up makes the V30 CE bursty (`ce_steady` in `rtl/m72.v`); relevant
+- SDRAM-stall catch-up makes the V30 CE bursty (`ce_steady` in `rtl/m84.v`); relevant
   because MCU/V30 relative phase drifts. `ce_mcu` is now tied to the V30 CE (commit
   `69700b7`).
 
@@ -187,7 +187,7 @@ def changes(name):                                        # -> list of (time, va
     return ev
 ```
 
-Key signal names (all under `TOP.sim_top.m72_inst.`):
+Key signal names (all under `TOP.sim_top.m84_inst.`):
 - Mailbox: `mcu_shared_ram.int_r_rq / .int_r_ack / .int_l_rq / .int_l_ack`,
   `.cs_r .we_r .addr_r .dout_r .din_r` (MCU/right port),
   `.cs_l .we_l .addr_l .din_l` (V30/left port).
@@ -220,7 +220,7 @@ Candidate directions:
 ## 5. Files / artifacts
 
 - RTL: `rtl/mcu.sv` (nu8051 wrapper + emulator mux), `rtl/nu8051/` (vendored core),
-  `rtl/dualport_mailbox.sv` (MB8421 mailbox), `rtl/m72.v` (`ce_mcu` tie, mailbox +
+  `rtl/dualport_mailbox.sv` (MB8421 mailbox), `rtl/m84.v` (`ce_mcu` tie, mailbox +
   MCU instances), `rtl/sample_rom.sv`, `rtl/mcu_emulator.sv` (HLE fallback).
 - Commits: `5cb0fa2` (nu8051 swap + MCU savestates), `69700b7` (MCU/V30 lockstep CE).
 - MB8421 datasheet: `~/Downloads/MB8421.PDF` (interrupt + BUSY arbitration).

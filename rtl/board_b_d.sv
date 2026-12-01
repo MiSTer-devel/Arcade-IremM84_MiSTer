@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - B-D board, two background layers
+//  Irem M84 for MiSTer FPGA - B-D board, two background layers
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -82,7 +82,7 @@ module board_b_d (
     input ss_restore
 );
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 // M72-B-D 1/8
 // Didn't implement WAIT signal

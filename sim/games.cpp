@@ -33,7 +33,7 @@ uint16_t gDipDefaults = 0x0000;
 
 std::string RomDir()
 {
-    const char *romDir = std::getenv("M72_ROM_DIR");
+    const char *romDir = std::getenv("M84_ROM_DIR");
     return romDir ? romDir : "../roms";
 }
 
@@ -112,7 +112,7 @@ bool GameInitMra(const char *mraPath)
 
     if (address != 0)
     {
-        printf("MRA '%s' requests a DDR load address (%08x); the M72 core has no DDR load path\n", mraPath, address);
+        printf("MRA '%s' requests a DDR load address (%08x); the M84 core has no DDR load path\n", mraPath, address);
         return false;
     }
 

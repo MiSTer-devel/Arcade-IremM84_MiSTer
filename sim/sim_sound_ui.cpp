@@ -1,9 +1,9 @@
 #include "imgui_wrap.h"
 #include "sim_sound_ui.h"
 #include "sim_core.h"
-#include "M72.h"
-#include "M72___024root.h"
-#include "M72__Syms.h"
+#include "M84.h"
+#include "M84___024root.h"
+#include "M84__Syms.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -31,7 +31,7 @@
 // The window can also inject a command (`SoundCommandsInject`, `sound.send`
 // over the JSON server): it pokes `snd_latch1`/`snd_latch1_ready` in
 // rtl/sound.sv exactly as the SND strobe would, so the Z80 takes the same
-// RST 18h path it takes for a real one.  `M72_YM_LOG=1` traces the YM2151
+// RST 18h path it takes for a real one.  `M84_YM_LOG=1` traces the YM2151
 // register writes the driver makes in response, which is what you diff
 // against the reference emulator when a sound plays but plays wrong.
 
@@ -315,7 +315,7 @@ bool gCapture = true;
 std::deque<std::pair<uint8_t, bool>> gPending;
 int gInjectValue = 0x34;
 
-// YM2151 bus trace (M72_YM_LOG=1).  The driver writes the register number
+// YM2151 bus trace (M84_YM_LOG=1).  The driver writes the register number
 // with a0=0 and the value with a0=1; log the pair.
 bool gPrevYmWrite = false;
 uint8_t gYmAddr = 0;
@@ -350,9 +350,9 @@ void RecordCommand(uint8_t value, bool latch2, bool injected = false)
         event.mName = "(no decode for this game)";
     }
 
-    // M72_SOUND_LOG=1 mirrors every command to stderr - before the repeat
+    // M84_SOUND_LOG=1 mirrors every command to stderr - before the repeat
     // coalescing below, so headless/server runs get the unabridged stream.
-    static const bool kLogToStderr = getenv("M72_SOUND_LOG") != nullptr;
+    static const bool kLogToStderr = getenv("M84_SOUND_LOG") != nullptr;
     if (kLogToStderr)
     {
         fprintf(stderr, "sndcmd frame=%u tick=%llu %s%s%02X  %s  %s\n", event.mFrame,
@@ -378,7 +378,7 @@ void RecordCommand(uint8_t value, bool latch2, bool injected = false)
 }
 
 // ---------------------------------------------------------------------------
-// jt51 slot trace (M72_JT51_LOG=1)
+// jt51 slot trace (M84_JT51_LOG=1)
 // ---------------------------------------------------------------------------
 //
 // jt51 time-multiplexes 32 operator slots per sample: `cycles` is the slot
@@ -416,14 +416,14 @@ uint32_t gSampleCount = 0;
 
 void Jt51Trace()
 {
-    auto &ym = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst__sound__ym2151;
+    auto &ym = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst__sound__ym2151;
 
     const uint8_t cycles = static_cast<uint8_t>(ym.cycles & 0x1F);
     if (cycles == gPrevCycles)
         return;
     gPrevCycles = cycles;
 
-    auto &eg = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst__sound__ym2151__u_eg;
+    auto &eg = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst__sound__ym2151__u_eg;
     gSlotEg[cycles] = static_cast<uint16_t>(ym.eg_XI);
     gSlotPh[cycles] = static_cast<uint16_t>(ym.ph_X);
     gSlotRawEg[cycles] = static_cast<uint16_t>(eg.eg_VII);
@@ -640,35 +640,35 @@ void SoundCommandsTick()
         gFrame++;
     gPrevVblank = vblank;
 
-    // The m72 instance keeps its own class, so reach the latch taps (made
+    // The m84 instance keeps its own class, so reach the latch taps (made
     // public in verilator.vlt) through the symbol table rather than the
-    // flattened-root M72_SIGNAL macros.
-    const auto &m72 = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst;
+    // flattened-root M84_SIGNAL macros.
+    const auto &m84 = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst;
 
     // IOWR is a level for the whole write cycle, so latch on the rising edge
     // and sample the CPU write data bus with it.
-    const bool latch1Wr = m72.snd_latch1_wr != 0;
-    const bool latch2Wr = m72.snd_latch2_wr != 0;
+    const bool latch1Wr = m84.snd_latch1_wr != 0;
+    const bool latch2Wr = m84.snd_latch2_wr != 0;
 
     if (gCapture)
     {
         if (latch1Wr && !gPrevLatch1Wr)
-            RecordCommand(static_cast<uint8_t>(m72.cpu_dout & 0xFF), false);
+            RecordCommand(static_cast<uint8_t>(m84.cpu_dout & 0xFF), false);
         if (latch2Wr && !gPrevLatch2Wr)
-            RecordCommand(static_cast<uint8_t>(m72.cpu_dout & 0xFF), true);
+            RecordCommand(static_cast<uint8_t>(m84.cpu_dout & 0xFF), true);
     }
 
     gPrevLatch1Wr = latch1Wr;
     gPrevLatch2Wr = latch2Wr;
 
-    static const bool kJt51Log = getenv("M72_JT51_LOG") != nullptr;
+    static const bool kJt51Log = getenv("M84_JT51_LOG") != nullptr;
     if (kJt51Log)
         Jt51Trace();
 
-    auto &snd = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m72_inst__sound;
+    auto &snd = gSimCore.mTop->rootp->vlSymsp->TOP__sim_top__m84_inst__sound;
 
     // YM2151 writes: SCS is a level for the whole IO cycle, so take the edge.
-    static const bool kYmLog = getenv("M72_YM_LOG") != nullptr;
+    static const bool kYmLog = getenv("M84_YM_LOG") != nullptr;
     if (kYmLog)
     {
         const bool ymWrite = snd.SCS && !snd.SWR_N;

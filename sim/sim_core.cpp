@@ -2,9 +2,9 @@
 #include "sim_core.h"
 #include "games.h"
 #include "sim_hierarchy.h"
-#include "M72.h"
-#include "M72___024root.h"
-#include "M72__Syms.h"
+#include "M84.h"
+#include "M84___024root.h"
+#include "M84__Syms.h"
 #include "verilated.h"
 #include "verilated_fst_c.h"
 #include "sim_sdram.h"
@@ -70,7 +70,7 @@ void SimCore::Init()
 {
     mContextp = new VerilatedContext;
     mContextp->commandArgs(mArgc, mArgv);
-    mTop = new M72{mContextp};
+    mTop = new M84{mContextp};
     mTfp = nullptr;
 
     for (int i = 0; i < (int)MemoryRegion::COUNT; i++)
@@ -110,30 +110,30 @@ void SimCore::Init()
 
     auto *syms = mTop->rootp->vlSymsp;
 
-    // SDRAM-backed regions (rtl/m72_pkg.sv LOAD_REGIONS)
+    // SDRAM-backed regions (rtl/m84_pkg.sv LOAD_REGIONS)
     SetMemory(MemoryRegion::CPU_ROM, std::make_unique<MemorySlice>(*mSDRAM, CPU_ROM_SDR_BASE, 1024 * 1024));
     SetMemory(MemoryRegion::SPRITE_ROM, std::make_unique<MemorySlice>(*mSDRAM, SPRITE_ROM_SDR_BASE, 1024 * 1024));
     SetMemory(MemoryRegion::BG_A_ROM, std::make_unique<MemorySlice>(*mSDRAM, BG_A_ROM_SDR_BASE, 1024 * 1024));
     SetMemory(MemoryRegion::BG_B_ROM, std::make_unique<MemorySlice>(*mSDRAM, BG_B_ROM_SDR_BASE, 1024 * 1024));
     SetMemory(MemoryRegion::WORK_RAM,
-              std::make_unique<Memory16w>(syms->TOP__sim_top__m72_inst__work_ram.ram.m_storage, 128 * 1024));
+              std::make_unique<Memory16w>(syms->TOP__sim_top__m84_inst__work_ram.ram.m_storage, 128 * 1024));
 
     // BRAM-backed regions (verilated dpramv instances)
     SetMemory(MemoryRegion::SPRITE_RAM,
-              std::make_unique<Memory16b>(syms->TOP__sim_top__m72_inst__sprite__ram_l.ram.m_storage,
-                                          syms->TOP__sim_top__m72_inst__sprite__ram_h.ram.m_storage, 1024));
+              std::make_unique<Memory16b>(syms->TOP__sim_top__m84_inst__sprite__ram_l.ram.m_storage,
+                                          syms->TOP__sim_top__m84_inst__sprite__ram_h.ram.m_storage, 1024));
     SetMemory(MemoryRegion::SOUND_ROM,
-              std::make_unique<Memory8b>(syms->TOP__sim_top__m72_inst__sound__sound_rom_ram.ram.m_storage, 65536));
+              std::make_unique<Memory8b>(syms->TOP__sim_top__m84_inst__sound__sound_rom_ram.ram.m_storage, 65536));
     SetMemory(MemoryRegion::SAMPLE_ROM,
-              std::make_unique<Memory8b>(syms->TOP__sim_top__m72_inst__sample_rom__sample_rom.ram.m_storage, 131072));
+              std::make_unique<Memory8b>(syms->TOP__sim_top__m84_inst__sample_rom__sample_rom.ram.m_storage, 131072));
     // VRAM layers: 4-way byte-interleaved dpramv banks; exposed as raw banks
     // for now (proper interleaved view when the gfx debug tooling lands).
     SetMemory(MemoryRegion::VRAM_A,
-              std::make_unique<Memory16b>(syms->TOP__sim_top__m72_inst__board_b_d__layer_a__ram_00.ram.m_storage,
-                                          syms->TOP__sim_top__m72_inst__board_b_d__layer_a__ram_01.ram.m_storage, 8192));
+              std::make_unique<Memory16b>(syms->TOP__sim_top__m84_inst__board_b_d__layer_a__ram_00.ram.m_storage,
+                                          syms->TOP__sim_top__m84_inst__board_b_d__layer_a__ram_01.ram.m_storage, 8192));
     SetMemory(MemoryRegion::VRAM_B,
-              std::make_unique<Memory16b>(syms->TOP__sim_top__m72_inst__board_b_d__layer_b__ram_00.ram.m_storage,
-                                          syms->TOP__sim_top__m72_inst__board_b_d__layer_b__ram_01.ram.m_storage, 8192));
+              std::make_unique<Memory16b>(syms->TOP__sim_top__m84_inst__board_b_d__layer_b__ram_00.ram.m_storage,
+                                          syms->TOP__sim_top__m84_inst__board_b_d__layer_b__ram_01.ram.m_storage, 8192));
 }
 
 // One 96MHz-domain service step: models the 3-channel SDRAM controller.

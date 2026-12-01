@@ -5,6 +5,6 @@ sim
 *.wav
 *.png
 imgui.ini
-m72_sim_window.ini
+m84_sim_window.ini
 states/
 screenshots/

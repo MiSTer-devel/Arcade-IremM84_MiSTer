@@ -4,10 +4,10 @@ Savestate support modeled on the Arcade-IGSPGM_MiSTer architecture: each
 hardware block exposes its state as a numbered "section" on an internal
 savestate bus (`ssbus_if`, see `rtl/savestates.sv`); `memory_stream.sv`
 gathers the sections into a chunked stream in a DDR window (4 slots x 4MB at
-`SS_DDR_BASE` = 0x3E000000, `rtl/m72_pkg.sv`), which the host then persists
-(MiSTer OSD slots on FPGA, `.m72state` files in the simulator).
+`SS_DDR_BASE` = 0x3E000000, `rtl/m84_pkg.sv`), which the host then persists
+(MiSTer OSD slots on FPGA, `.m84state` files in the simulator).
 
-## How a save works (rtl/m72.v controller FSM)
+## How a save works (rtl/m84.v controller FSM)
 
 1. `ss_do_save` -> the controller requests a pause. In addition to the normal
    pause conditions (bus idle, no SDRAM request in flight) a savestate pause
@@ -20,7 +20,7 @@ gathers the sections into a chunked stream in a DDR window (4 slots x 4MB at
    DDR slot.
 3. On restore the stream is scattered back; the V35's state is written
    through its 118h-word state port (`rtl/V35/v35_ss.sv`, the SSIDX_V35
-   slave in `rtl/m72.v`, as on Arcade-IremM90), the Z80 through the generated
+   slave in `rtl/m84.v`, as on Arcade-IremM90), the Z80 through the generated
    `tv80_auto_ss.sv` (`auto_save_adaptor2`), and everything else through
    per-module slaves. The V35 is unparked when the controller drops
    `ss_pause`, and the core resumes when the beam reaches the saved
@@ -28,7 +28,7 @@ gathers the sections into a chunked stream in a DDR window (4 slots x 4MB at
 
 ## Section map
 
-See `SSIDX_*` in `rtl/m72_pkg.sv`: work RAM, the V35 state port, Z80, sound
+See `SSIDX_*` in `rtl/m84_pkg.sv`: work RAM, the V35 state port, Z80, sound
 RAM + latches, sprite buffer/table/DMA state, both tilemap layers (VRAM +
 scroll regs), palettes, CRTC counters, YM2151, the sample player, and a
 build-version stamp that round-trips through the file.
@@ -38,7 +38,7 @@ The section map is not compatible with states from the V30 builds on `main`.
 ## Simulator
 
 - `state save` / `state load` protocol methods (and the GUI state window)
-  drive the same core handshake and write `states/<game>/NNN.m72state`.
+  drive the same core handshake and write `states/<game>/NNN.m84state`.
 - File layout: 8-byte slot header, then per-chunk 64-bit header
   `{index[63:56], width[33:32], count[31:0]}` followed by the packed data
   (each chunk starts on a fresh 64-bit word), all-FF terminator.  The layout
@@ -46,8 +46,8 @@ The section map is not compatible with states from the V30 builds on `main`.
   synthetic hardware state (e.g. a hand-built sprite table) during debugging.
 - Debug: `signal.read` names `ss_state_out`, `ss_pause`, `ss_paused`,
   `ss_read`, `ss_write`, `ss_v35_parked`, `ss_stream_*`.
-- Env knobs: `M72_STATE_TIMEOUT_TICKS`, `M72_STATE_PROGRESS_TICKS`,
-  `M72_STATE_SECTION_TRACE=1` (logs each section during save/restore).
+- Env knobs: `M84_STATE_TIMEOUT_TICKS`, `M84_STATE_PROGRESS_TICKS`,
+  `M84_STATE_SECTION_TRACE=1` (logs each section during save/restore).
 
 ## Generated auto_ss cores (Z80, jt51)
 
@@ -92,11 +92,11 @@ silently:
   Always check the generator log for `syntax error` before trusting the output.
 
 Regenerating changes the JT51 section's entry count (88 -> 94 on the 2026-07
-update), which invalidates every previously captured `.m72state`. Sanity-check
+update), which invalidates every previously captured `.m84state`. Sanity-check
 the flow by regenerating from unchanged sources first - it is deterministic and
 should reproduce the checked-in file byte for byte.
 
-## FPGA (Arcade-IremM72.sv)
+## FPGA (Arcade-IremM84.sv)
 
 OSD: savestate slot / autoincrement options, `R[43]` save / `R[44]` restore,
 hotkeys Alt-F1 (save) and F1 (restore) via `savestate_ui`. The DDR pins are

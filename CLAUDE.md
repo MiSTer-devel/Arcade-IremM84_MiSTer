@@ -4,20 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An FPGA implementation (SystemVerilog/Verilog/VHDL) of Irem M72, M81, and M84 arcade
+An FPGA implementation (SystemVerilog/Verilog/VHDL) of Irem M84 arcade
 hardware for the **MiSTer** platform. It is a hardware core synthesized with Intel Quartus
-for a Cyclone V, not a software program. Supported titles include R-Type, Ninja Spirit,
-Image Fight, Hammerin' Harry, R-Type II, and others (see `Readme.md`).
+for a Cyclone V, not a software program. It runs the V35 M84 games: Ken-Go / Lightning Swords and
+Cosmic Cop / Gallop (see `Readme.md`). It began as the Irem M72 core, which also covered M81/M84
+V30 boards.
 
 ## Building
 
 The core is built with **Intel Quartus Prime** (targets Cyclone V `5CSEBA6U23I7`). There is
 no CLI test/lint harness — "building" means synthesizing a `.rbf` bitstream.
 
-- `Arcade-IremM72.qpf` / `Arcade-IremM72.qsf` — main project. Top-level entity is `sys_top`
+- `Arcade-IremM84.qpf` / `Arcade-IremM84.qsf` — main project. Top-level entity is `sys_top`
   (from the `sys/` MiSTer framework); the core itself is the `emu` module in
-  `Arcade-IremM72.sv`.
-- `Arcade-IremM72-Fast.qsf` — alternate revision with faster/aggressive fitter settings.
+  `Arcade-IremM84.sv`.
+- `Arcade-IremM84-Fast.qsf` — alternate revision with faster/aggressive fitter settings.
 - `files.qip` lists all RTL source files fed to synthesis. **When you add an RTL file you
   must register it in `files.qip`** (or `pll.qip` / a sub-`.qip`), or Quartus won't compile it.
 - Built bitstreams are archived in `releases/`.
@@ -31,15 +32,15 @@ The signal flow mirrors the original PCB, and module/signal names deliberately t
 schematics (`docs/Irem_M72_schematics.pdf`, `docs/Irem_M84_schematics.pdf`) and the Nanao/KNA
 custom-chip reverse engineering.
 
-- **`Arcade-IremM72.sv` (`emu`)** — MiSTer wrapper: clocks/PLL, SDRAM arbitration, HPS I/O
+- **`Arcade-IremM84.sv` (`emu`)** — MiSTer wrapper: clocks/PLL, SDRAM arbitration, HPS I/O
   (OSD config string `CONF_STR`, DIP switches, controls), ROM download, hiscore, video output.
   Instantiates the core.
-- **`rtl/m72.v` (`m72`)** — the actual arcade board. Wires together the CPU, video boards,
+- **`rtl/m84.v` (`m84`)** — the actual arcade board. Wires together the CPU, video boards,
   sprite engine, sound, MCU, and interrupt controller. Start here to understand the core.
 - **CPU** (`kengo` branch): a NEC V35 (uPD70337), **nuV35** vendored in `rtl/V35/` from
   https://github.com/wickerwaka/nuV35 the same way as Arcade-IremM90 (`rtl/V35/README.md`;
   `v35.sv` is the pin adapter). Clocked by `ce_cpu` (X1 = 16MHz, catch-up after SDRAM ROM
-  stalls) in `rtl/m72.v`. Interrupts are the V35's own: INTP0 = vblank, INTP2 = raster line.
+  stalls) in `rtl/m84.v`. Interrupts are the V35's own: INTP0 = vblank, INTP2 = raster line.
   Ken-Go runs in secure mode with the opcode table the MRA loads (REGION_SECURE, bram_cs[0]).
   `rtl/pal.sv` (`address_translator`) decodes MAME's `kengo_map` — this is the memory map.
   The V30, the uPD71059 PIC and the i8751 MCU were removed on this branch; only Ken-Go and
@@ -48,24 +49,24 @@ custom-chip reverse engineering.
   `rtl/board_b_d.sv` (+ `board_b_d_layer.sv`, `board_b_d_sdram.sv`) is the tilemap/background
   "B-D board" (layers A/B + palette). `rtl/sprite.sv` is the sprite engine. `rtl/kna91h014.v`
   is the object/sprite palette; `rtl/kna6034201.v` another KNA custom. Final RGB is mixed at
-  the bottom of `m72.v` (sprite over background priority, `CBLK`).
+  the bottom of `m84.v` (sprite over background priority, `CBLK`).
 - **Sound**: `rtl/sound.sv` — Z80 (`rtl/tv80/`, Verilog tv80 core) driving YM2151 (`rtl/jt51/`, jotego's core) and
   a sample/DAC path (`rtl/sample_rom.sv`). M84 vs M72 sound differences are gated by `m84`.
 - **Memory**: `rtl/sdram.sv` — 3-channel SDRAM controller (ch1 background, ch2 sprites, ch3
-  CPU ROM fetches + ROM download). CPU work RAM is a 64Kx16 block RAM in `rtl/m72.v`
+  CPU ROM fetches + ROM download). CPU work RAM is a 64Kx16 block RAM in `rtl/m84.v`
   (`work_ram`; the hiscore module reads it via port B). Region base addresses and the
-  ROM-load layout live in `rtl/m72_pkg.sv` (`LOAD_REGIONS`, `region_t`, `board_cfg_t`).
+  ROM-load layout live in `rtl/m84_pkg.sv` (`LOAD_REGIONS`, `region_t`, `board_cfg_t`).
   `rtl/rom.sv` (`rom_loader`) parses the downloaded ROM blob into SDRAM/BRAM regions per
   the MRA.
 - **Savestates**: ssbus/DDR-streaming architecture from Arcade-IGSPGM (`rtl/savestates.sv`,
-  `rtl/memory_stream.sv`, controller FSM + section map in `rtl/m72.v`/`rtl/m72_pkg.sv`).
+  `rtl/memory_stream.sv`, controller FSM + section map in `rtl/m84.v`/`rtl/m84_pkg.sv`).
   The V35 section is its state port (park, then read/write), as on Arcade-IremM90; see
   `docs/savestates.md` for the design and known gaps.
 
 ### Board configuration
-`board_cfg_t` (in `rtl/m72_pkg.sv`) selects behavior between M72/M81/M84 (`m84`, `memory_map`,
-`main_mculatch`). It is set at ROM-load time from bytes in the MRA file, so a single bitstream
-runs multiple board variants.
+`board_cfg_t` (in `rtl/m84_pkg.sv`) holds the per-game board bits (`secure`, `m84`,
+`memory_map`). It is set at ROM-load time from bytes in the MRA file. The `m84` bit still selects
+M84 over M72 behaviour in the video and sound blocks; both supported games set it.
 
 ### MRA files
 `releases/` holds the `.mra` XML that tells MiSTer how to assemble each game's ROM set (part
@@ -98,6 +99,6 @@ Adding/fixing game support usually means editing both RTL region handling and th
 
 - Match the surrounding RTL style: signal and module names follow the schematics and the
   original chip part numbers (`kna70h015`, `kna91h014`, `board_b_d`), and active-low signals
-  are negated at the boundary (note the `~` on inputs/DIPs in `Arcade-IremM72.sv`). Preserve
+  are negated at the boundary (note the `~` on inputs/DIPs in `Arcade-IremM84.sv`). Preserve
   these names rather than "modernizing" them.
 - `.editorconfig` governs formatting.

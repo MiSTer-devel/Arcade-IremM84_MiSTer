@@ -25,7 +25,7 @@ static uint32_t gButtons;
 
 namespace
 {
-constexpr const char *kWindowSettingsPath = "m72_sim_window.ini";
+constexpr const char *kWindowSettingsPath = "m84_sim_window.ini";
 constexpr int kDefaultWindowWidth = 1280;
 constexpr int kDefaultWindowHeight = 720;
 constexpr int kMinWindowWidth = 320;

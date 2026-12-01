@@ -43,9 +43,9 @@ public -module "singleport_ram" -var "ram"
 // Sound command monitor (sim_sound_ui.cpp): the CPU -> Z80 latch strobes and
 // the CPU write-data bus, so the harness can log every sound command byte the
 // game sends without touching the synthesis RTL.
-public -module "m72" -var "snd_latch1_wr"
-public -module "m72" -var "snd_latch2_wr"
-public -module "m72" -var "cpu_dout"
+public -module "m84" -var "snd_latch1_wr"
+public -module "m84" -var "snd_latch2_wr"
+public -module "m84" -var "cpu_dout"
 
 // Sound command injection and YM2151 write tracing (sim_sound_ui.cpp): the
 // command latch the Z80 reads, and the YM2151 bus the driver drives.
@@ -58,7 +58,7 @@ public -module "sound" -var "SWR_N"
 public -module "sound" -var "SA0"
 public -module "sound" -var "SD_IN"
 
-// jt51 internals for the LFO/PM investigation (M72_JT51_LOG in
+// jt51 internals for the LFO/PM investigation (M84_JT51_LOG in
 // sim_sound_ui.cpp): slot counter, per-slot phase and total attenuation, and
 // the LFO's pitch/amplitude modulation outputs.
 public -module "jt51" -var "cycles"
@@ -94,7 +94,7 @@ public -module "v35_sfr" -var "prc"
 public -module "v35_sfr" -var "wtc"
 public -module "v35_sfr" -var "rfm"
 
-// CPU clock-enable train (rtl/m72.v): the reference X1 count and the CPU's, for checking that
+// CPU clock-enable train (rtl/m84.v): the reference X1 count and the CPU's, for checking that
 // the V35 gets its 16MHz (signal.read; their difference is the catch-up backlog)
-public -module "m72" -var "ce_steady_count"
-public -module "m72" -var "ce_cpu_count"
+public -module "m84" -var "ce_steady_count"
+public -module "m84" -var "ce_cpu_count"

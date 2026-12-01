@@ -1,8 +1,8 @@
-# Irem M72 Core
+# Irem M84 Core
 
 ![](docs/header_small.png)
 
-Implemention of the Irem M72 & M84 arcade hardware (https://www.system16.com/hardware.php?id=738) for the MiSTer FPGA platform.
+Implemention of the Irem M84 arcade hardware with the NEC V35 CPU (https://www.system16.com/hardware.php?id=738) for the MiSTer FPGA platform. The core grew out of the Irem M72 core.
 
 ## Supported Games
 

@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-// Directly loadable games (zips expected in ../roms, override with M72_ROM_DIR).
+// Directly loadable games (zips expected in ../roms, override with M84_ROM_DIR).
 enum Game : uint8_t
 {
     GAME_KENGO = 0, // Ken-Go (World), secure V35 - via releases MRA
@@ -14,14 +14,14 @@ enum Game : uint8_t
     GAME_INVALID = 0xff
 };
 
-// SDRAM region base addresses (byte addresses), from rtl/m72_pkg.sv LOAD_REGIONS
+// SDRAM region base addresses (byte addresses), from rtl/m84_pkg.sv LOAD_REGIONS
 static const uint32_t CPU_ROM_SDR_BASE    = 0x0000000;
 static const uint32_t SPRITE_ROM_SDR_BASE = 0x0100000; // stored 64-bit reordered
 static const uint32_t BG_B_ROM_SDR_BASE   = 0x0200000;
 static const uint32_t CPU_RAM_SDR_BASE    = 0x0400000; // work RAM, not loaded
 static const uint32_t BG_A_ROM_SDR_BASE   = 0x1000000;
 
-// rom_loader stream region indices (order of LOAD_REGIONS in rtl/m72_pkg.sv)
+// rom_loader stream region indices (order of LOAD_REGIONS in rtl/m84_pkg.sv)
 enum RomRegion : uint8_t
 {
     REGION_CPU_ROM = 0,

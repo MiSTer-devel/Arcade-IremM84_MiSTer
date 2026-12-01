@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA
+//  Irem M84 for MiSTer FPGA
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -19,7 +19,7 @@
 //============================================================================
 
 
-import m72_pkg::*;
+import m84_pkg::*;
 
 module emu
 (
@@ -81,7 +81,7 @@ end
 `include "build_id.v"
 localparam [63:0] SS_VERSION = 64'(`BUILD_DATE);
 localparam CONF_STR = {
-    "M72;SS3E000000:400000;",
+    "M84;SS3E000000:400000;",
     "-;",
     "P1,Video Settings;",
     "P1O[2:1],Aspect ratio,Original,Full Screen,[ARC1],[ARC2];",
@@ -133,7 +133,7 @@ localparam CONF_STR = {
     "Restore state 3,",
     "Save to state 4,",
     "Restore state 4;",
-    "DEFMRA,/_Arcade/m72.mra;",
+    "DEFMRA,/_Arcade/m84.mra;",
     "V,v",`BUILD_DATE
 };
 
@@ -540,7 +540,7 @@ wire [7:0] R, G, B;
 wire HBlank, VBlank, HSync, VSync, hs_core, vs_core;
 wire ce_pix;
 
-m72 #(.SS_VERSION(SS_VERSION)) m72(
+m84 #(.SS_VERSION(SS_VERSION)) m84(
     .CLK_32M(CLK_32M),
     .CLK_96M(CLK_96M),
     .ce_pix(ce_pix),

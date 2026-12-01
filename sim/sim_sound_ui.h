@@ -4,7 +4,7 @@
 #include <cstdint>
 
 // Sound command monitor.  The main CPU talks to the Z80 sound board through a
-// single byte-wide latch (I/O port 0x00, `snd_latch1_wr` in rtl/pal.sv); M72
+// single byte-wide latch (I/O port 0x00, `snd_latch1_wr` in rtl/pal.sv); M84
 // boards have a second latch at port 0xC0 that pulls the Z80's NMI.  These
 // hooks watch both strobes and log every byte the game sends, decoded against
 // the sound driver's own command table in the shared sound RAM.

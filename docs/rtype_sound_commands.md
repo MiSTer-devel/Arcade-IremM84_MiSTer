@@ -289,7 +289,7 @@ The driver is recognised by fingerprint (reset vector `F3 ED 46 C3 A1 00` plus
 `table[0] == 0x1100`), not by game name, so it works however R-Type was loaded.
 Other games still get raw byte logging.
 
-Set `M72_SOUND_LOG=1` to mirror the same log to stderr for headless/server runs.
+Set `M84_SOUND_LOG=1` to mirror the same log to stderr for headless/server runs.
 
 ## Auditioning the unlabelled SFX
 
@@ -323,7 +323,7 @@ The simulator can do the same thing natively: the **Sound Commands** window has
 a hex field and a *Send* button that pokes the byte into `snd_latch1` exactly as
 the SND strobe would, and the headless server exposes it as
 `{"method":"sound.send","params":{"value":52}}`.  Combine it with
-`audio_capture.start` / `stop` for a WAV, or with `M72_YM_LOG=1` to trace the
+`audio_capture.start` / `stop` for a WAV, or with `M84_YM_LOG=1` to trace the
 YM2151 register writes the driver makes in response - diffing that trace against
 the same trace from `irem_emu` is the quickest way to tell a driver/timing
 problem from a jt51 problem.
@@ -389,7 +389,7 @@ After the fix, 0x34 sustains for the full 1.05 s and ends at the same instant as
 Separate from the jt51 bug, and found while capturing the above: with nothing
 playing, R-Type's audio output sat at a constant **+4252** rather than 0.
 
-`rtl/m72.v` mixes a sample-DAC path into the output:
+`rtl/m84.v` mixes a sample-DAC path into the output:
 
 ```verilog
 wire [7:0] signed_mcu_sample = ( m84 ? z80_sample_out : mcu_sample_out ) - 8'h80;
@@ -406,7 +406,7 @@ path has the mirror-image problem: `sound.sv`'s `sample_out` had no reset value,
 so it powered up at 0 and gave `-128` until the Z80's first sample write.
 
 R-Type is the only supported set that loads no sample region, so the fix is
-gated on that: `m72.v` latches `samples_present` from the sample region's own
+gated on that: `m84.v` latches `samples_present` from the sample region's own
 download strobe (`bram_wr & bram_cs[1]` - the same expression that writes the
 sample ROM, so the flag sets iff any sample data arrived) and holds the DAC at
 the silence code when it never did. `sound.sv`'s `sample_out` now resets to

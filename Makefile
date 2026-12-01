@@ -1,8 +1,8 @@
 MAKEFLAGS+=w
 PYTHON=uv run
 QUARTUS_DIR = C:/intelFPGA_lite/17.0/quartus/bin64
-PROJECT = Arcade-IremM72
-CONFIG = Arcade-IremM72
+PROJECT = Arcade-IremM84
+CONFIG = Arcade-IremM84
 MISTER = root@mister-dev
 OUTDIR = output_files
 RELEASES_DIR = releases
@@ -25,7 +25,7 @@ SRCS_FULL = \
 
 SRCS = $(filter-out %_auto_ss.sv,$(SRCS_FULL))
 
-PROJECT_FILES = Arcade-IremM72.qsf Arcade-IremM72-Fast.qsf Arcade-IremM72.qpf
+PROJECT_FILES = Arcade-IremM84.qsf Arcade-IremM84-Fast.qsf Arcade-IremM84.qpf
 
 # Quartus saves the project on the way out - quartus_sh --flow compile and a
 # bare quartus_map both do it - which appends every resolved assignment (the
@@ -48,11 +48,11 @@ define quartus_run
 	  exit $$status
 endef
 
-$(OUTDIR)/Arcade-IremM72-Fast.rbf: $(SRCS)
-	$(call quartus_run,$(QUARTUS_DIR)/quartus_sh --flow compile $(PROJECT) -c Arcade-IremM72-Fast)
+$(OUTDIR)/Arcade-IremM84-Fast.rbf: $(SRCS)
+	$(call quartus_run,$(QUARTUS_DIR)/quartus_sh --flow compile $(PROJECT) -c Arcade-IremM84-Fast)
 
-$(OUTDIR)/Arcade-IremM72.rbf: $(SRCS)
-	$(call quartus_run,$(QUARTUS_DIR)/quartus_sh --flow compile $(PROJECT) -c Arcade-IremM72)
+$(OUTDIR)/Arcade-IremM84.rbf: $(SRCS)
+	$(call quartus_run,$(QUARTUS_DIR)/quartus_sh --flow compile $(PROJECT) -c Arcade-IremM84)
 
 rbf: $(OUTDIR)/$(CONFIG).rbf
 
@@ -66,7 +66,7 @@ synth:
 	$(call quartus_run,$(QUARTUS_DIR)/quartus_map $(PROJECT) -c $(CONFIG))
 
 deploy.done: $(RBF)
-	scp $(RBF) $(MISTER):/media/fat/_Development/cores/IremM72.rbf
+	scp $(RBF) $(MISTER):/media/fat/_Development/cores/IremM84.rbf
 	echo done > deploy.done
 
 deploy: deploy.done

@@ -1,5 +1,5 @@
 //============================================================================
-//  Irem M72 for MiSTer FPGA - Main module
+//  Irem M84 for MiSTer FPGA - Main module
 //
 //  Copyright (C) 2022 Martin Donlon
 //
@@ -18,9 +18,9 @@
 //  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 //============================================================================
 
-import m72_pkg::*;
+import m84_pkg::*;
 
-module m72 #(
+module m84 #(
     parameter [63:0] SS_VERSION = 64'd0
 ) (
     input CLK_32M,
